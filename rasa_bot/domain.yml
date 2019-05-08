@@ -1,0 +1,11 @@
+intents:
+  - greet
+  - goodbye
+  - report_broken_sidewalk
+  - report_blocked_ramp
+
+responses:
+  utter_greet:
+    - text: "Hi there. What accessibility issue did you find?"
+  utter_goodbye:
+    - text: "Thank you for your report."
