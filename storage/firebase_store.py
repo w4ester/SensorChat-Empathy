@@ -1,0 +1,21 @@
+"""
+Firebase Realtime Database Storage
+"""
+
+import time
+
+class FirebaseStore:
+    def __init__(self, cred_path, db_url):
+        # firebase_admin.initialize_app(...)
+        pass
+
+    def save_report(self, barrier_type, location, description, emotion):
+        report = {
+            'barrier_type': barrier_type,
+            'location': location,
+            'description': description,
+            'emotion': emotion,
+            'timestamp': time.time(),
+        }
+        # self.ref.push(report)
+        return report
