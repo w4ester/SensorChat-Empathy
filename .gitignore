@@ -4,3 +4,4 @@ venv/
 *.db
 .DS_Store
 rasa_bot/models/
+firebase_credentials.json
