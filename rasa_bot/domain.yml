@@ -3,9 +3,27 @@ intents:
   - goodbye
   - report_broken_sidewalk
   - report_blocked_ramp
+  - express_frustration
+  - express_worry
+  - express_anger
+  - provide_location
+
+slots:
+  barrier_type:
+    type: text
+  emotion:
+    type: text
+
+actions:
+  - action_start_empathy
+  - action_validate_emotion
 
 responses:
   utter_greet:
     - text: "Hi there. What accessibility issue did you find?"
   utter_goodbye:
-    - text: "Thank you for your report."
+    - text: "Thank you for helping improve our community."
+  utter_ask_location:
+    - text: "Where exactly is this? A street name or intersection helps."
+  utter_report_logged:
+    - text: "Your report has been logged. Every report helps."
