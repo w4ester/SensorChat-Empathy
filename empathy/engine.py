@@ -6,6 +6,7 @@ Flow: greet -> listen -> validate -> detail -> confirm -> complete
 
 from empathy.emotions import detect_emotion
 from empathy.responses import get_validation, get_followup_question
+from empathy.report import BarrierReport
 
 STATE_LISTENING = 'listening'
 STATE_VALIDATING = 'validating'
@@ -45,6 +46,12 @@ class EmpathyEngine:
             return 'Where exactly is this? A street name or intersection helps.'
         elif self.state == STATE_DETAILING:
             self.location = user_input
+            self.report = BarrierReport(
+                barrier_type=self.barrier_type or 'broken_sidewalk',
+                location=self.location,
+                description=self.description,
+                emotion=self.emotion,
+            )
             self.state = STATE_CONFIRMING
             return 'Got it. I am logging this report. Anything else to add?'
         elif self.state == STATE_CONFIRMING:
