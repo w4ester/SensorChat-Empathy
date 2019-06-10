@@ -19,3 +19,10 @@ class FirebaseStore:
         }
         # self.ref.push(report)
         return report
+
+    def get_reports(self, limit=50):
+        # results = self.ref.order_by_child('timestamp').limit_to_last(limit).get()
+        return []
+
+    def count_reports(self):
+        return 0
