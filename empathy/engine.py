@@ -8,6 +8,9 @@ from empathy.emotions import detect_emotion
 from empathy.responses import get_validation, get_followup_question
 from empathy.report import BarrierReport
 
+# Validation timeout in seconds
+VALIDATION_TIMEOUT = 20
+
 STATE_LISTENING = 'listening'
 STATE_VALIDATING = 'validating'
 STATE_DETAILING = 'detailing'
