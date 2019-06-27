@@ -14,3 +14,5 @@ python3 -m venv venv
 source venv/bin/activate
 pip install rasa==1.0.2 flask==1.0.2 vaderSentiment==3.2.1
 echo "Setup complete!"
+echo "NOTE: Rasa training needs the swap increase."
+echo "Run: rasa train in rasa_bot/ directory"
