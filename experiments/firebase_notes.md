@@ -13,3 +13,9 @@ Spent 4 hours writing proper auth rules.
 Rules broke all my queries. Rewrote rules.
 Broke different queries. Set rules back to open.
 Got another email.
+
+## June 2019: Offline Issues
+Firebase needs internet. Testing on the Pi at a coffee
+shop with spotty wifi means the database hangs.
+Added try/except with JSON file fallback.
+Now maintaining two storage backends for 12 records.
