@@ -19,3 +19,10 @@ Firebase needs internet. Testing on the Pi at a coffee
 shop with spotty wifi means the database hangs.
 Added try/except with JSON file fallback.
 Now maintaining two storage backends for 12 records.
+
+## July 2019: Billing Alert
+Got a billing alert email.
+Checked dashboard: hit the free tier connection limit.
+Total data stored: 12 test reports.
+Total data size: approximately 3 KB.
+The billing alert was for 12 records.
