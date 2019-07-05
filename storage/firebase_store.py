@@ -4,6 +4,8 @@ Firebase Realtime Database Storage
 
 import time
 
+# Trying nested structure: reports/{barrier_type}/{report_id}
+# Maybe this will fix the query performance
 class FirebaseStore:
     def __init__(self, cred_path, db_url):
         # firebase_admin.initialize_app(...)
