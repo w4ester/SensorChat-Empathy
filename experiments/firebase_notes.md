@@ -26,3 +26,10 @@ Checked dashboard: hit the free tier connection limit.
 Total data stored: 12 test reports.
 Total data size: approximately 3 KB.
 The billing alert was for 12 records.
+
+## July 2019: The Emulator
+Tried Firebase Local Emulator Suite.
+Requires Java (another dependency).
+Took 2 hours to set up.
+Does not support all Realtime DB features.
+Gave up after one day.
