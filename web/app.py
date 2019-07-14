@@ -8,9 +8,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from flask import Flask, render_template, request, jsonify
 from empathy.engine import EmpathyEngine
+from storage.sqlite_store import SQLiteStore
 
 app = Flask(__name__)
 conversations = {}
+store = SQLiteStore()
 
 @app.route('/')
 def index():
@@ -30,7 +32,10 @@ def chat():
 
     engine = conversations[session_id]
     response = engine.respond(message)
-    return jsonify({'response': response, 'complete': engine.is_complete()})
+    result = {'response': response, 'complete': engine.is_complete()}
+    if engine.is_complete():
+        del conversations[session_id]
+    return jsonify(result)
 
 if __name__ == '__main__':
     app.run(port=5000, debug=True)
