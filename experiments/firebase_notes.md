@@ -33,3 +33,16 @@ Requires Java (another dependency).
 Took 2 hours to set up.
 Does not support all Realtime DB features.
 Gave up after one day.
+
+## July 2019: The SQLite Moment
+Wrote sqlite_store.py in 20 minutes.
+It is 40 lines. firebase_store.py is 60 (and growing).
+SQLite requires no credentials, no internet, no auth rules,
+no billing, no cold starts, no emulator, no Java.
+Tests run in milliseconds. Works on the Pi.
+Works offline. Works everywhere.
+
+## Lesson
+Firebase is great for real-time multi-user applications.
+This is a single-user local tool. SQLite was always the right tool.
+Boring is good. Boring works.
