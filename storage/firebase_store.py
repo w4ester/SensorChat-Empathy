@@ -1,5 +1,8 @@
 """
 Firebase Realtime Database Storage
+
+STATUS: DEPRECATED. Replaced by sqlite_store.py.
+Keeping this file for reference only.
 """
 
 import json
