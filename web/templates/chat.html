@@ -1,41 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SensorChat-Empathy</title>
-    <style>
-        body { font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #1a1a2e; color: #eee; }
-        h1 { color: #e94560; }
-        .message { margin: 8px 0; padding: 10px; border-radius: 8px; }
-        .user { background: #e94560; text-align: right; }
-        .bot { background: #16213e; }
-        input { width: 80%; padding: 10px; background: #16213e; color: #eee; border: 1px solid #333; }
-        button { padding: 10px 20px; background: #e94560; color: white; border: none; cursor: pointer; }
-    </style>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>SensorChat-Empathy</h1>
-    <p>Report accessibility barriers</p>
-    <div id="messages"></div>
-    <input type="text" id="input" placeholder="Describe the barrier...">
-    <button id="send">Send</button>
+    <div class="header">
+        <h1>SensorChat-Empathy</h1>
+        <p>Report accessibility barriers in your community</p>
+    </div>
+    <div class="chat-container">
+        <div id="messages" class="messages"></div>
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Describe the barrier..." autocomplete="off">
+            <button id="send-btn" class="btn">Send</button>
+        </div>
+    </div>
+    <div class="footer">
+        <p>Your report helps build the case for repair.</p>
+    </div>
     <script>
         var sid = 'session-' + Date.now();
         var msgs = document.getElementById('messages');
-        var inp = document.getElementById('input');
-        function addMsg(text, cls) {
-            var d = document.createElement('div');
-            d.className = 'message ' + cls;
-            d.textContent = text;
-            msgs.appendChild(d);
-        }
+        var inp = document.getElementById('user-input');
+        function addMsg(t, c) { var d = document.createElement('div'); d.className = 'message ' + c; d.textContent = t; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
         function send() {
             var t = inp.value.trim(); if (!t) return;
             addMsg(t, 'user'); inp.value = '';
             fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:t, session_id:sid})})
-            .then(function(r){return r.json();}).then(function(d){addMsg(d.response,'bot');});
+            .then(function(r){return r.json();}).then(function(d){addMsg(d.response,'bot'); if(d.complete){addMsg('Report logged.','system'); sid='session-'+Date.now();}});
         }
-        document.getElementById('send').addEventListener('click', send);
+        document.getElementById('send-btn').addEventListener('click', send);
         inp.addEventListener('keypress', function(e){if(e.key==='Enter')send();});
         fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:'', session_id:sid})})
         .then(function(r){return r.json();}).then(function(d){addMsg(d.response,'bot');});
