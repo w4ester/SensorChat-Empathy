@@ -18,6 +18,11 @@ store = SQLiteStore()
 def index():
     return render_template('chat.html')
 
+@app.route('/reports')
+def reports():
+    all_reports = store.get_reports(limit=100)
+    return render_template('reports.html', reports=all_reports)
+
 @app.route('/api/chat', methods=['POST'])
 def chat():
     data = request.get_json()
