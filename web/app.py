@@ -42,5 +42,25 @@ def chat():
         del conversations[session_id]
     return jsonify(result)
 
+import argparse
+
+def main():
+    parser = argparse.ArgumentParser(description='SensorChat-Empathy Web Server')
+    parser.add_argument('--port', type=int, default=5000)
+    parser.add_argument('--debug', action='store_true')
+    args = parser.parse_args()
+
+    print()
+    print('=' * 50)
+    print('  SensorChat-Empathy')
+    print('=' * 50)
+    print()
+    print('  Port: {}'.format(args.port))
+    print('  Reports in DB: {}'.format(store.count_reports()))
+    print()
+    print('=' * 50)
+
+    app.run(host='0.0.0.0', port=args.port, debug=args.debug)
+
 if __name__ == '__main__':
-    app.run(port=5000, debug=True)
+    main()
