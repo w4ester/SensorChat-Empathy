@@ -1,5 +1,5 @@
-rasa==1.0.9
-rasa-sdk==1.0.0
+rasa==1.2.0
+rasa-sdk==1.2.0
 spacy==2.1.4
 flask==1.0.3
 vaderSentiment==3.2.1
