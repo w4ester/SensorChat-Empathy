@@ -45,3 +45,30 @@
 - I am furious
 - someone is going to get sued
 - this needs to be fixed NOW
+
+## intent:provide_location
+- on Main Street near the school
+- 5th and Oak
+- MLK Boulevard
+- near the community center
+
+## intent:provide_description
+- big crack running across the sidewalk
+- the concrete slab is tilted up about 3 inches
+- tree roots pushing up the concrete
+
+## intent:affirm
+- yes
+- yeah
+- correct
+- yep
+
+## intent:deny
+- no
+- nope
+- not really
+
+## intent:thank
+- thanks
+- thank you
+- appreciate it
