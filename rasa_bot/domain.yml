@@ -3,27 +3,49 @@ intents:
   - goodbye
   - report_broken_sidewalk
   - report_blocked_ramp
+  - report_clear_path
   - express_frustration
   - express_worry
   - express_anger
   - provide_location
+  - provide_description
+  - affirm
+  - deny
+  - thank
+
+entities:
+  - location
+  - barrier_description
 
 slots:
   barrier_type:
+    type: text
+  location:
     type: text
   emotion:
     type: text
 
 actions:
   - action_start_empathy
+  - action_log_report
   - action_validate_emotion
 
 responses:
   utter_greet:
-    - text: "Hi there. What accessibility issue did you find?"
+    - text: "Hi there. I am here to help report accessibility barriers. What did you find?"
   utter_goodbye:
-    - text: "Thank you for helping improve our community."
+    - text: "Thank you for helping improve our community. Take care."
   utter_ask_location:
     - text: "Where exactly is this? A street name or intersection helps."
+  utter_ask_description:
+    - text: "Can you tell me more about what you see?"
   utter_report_logged:
-    - text: "Your report has been logged. Every report helps."
+    - text: "Your report has been logged. Every report helps build the case for repair."
+  utter_thank:
+    - text: "You are welcome. Communities that document problems get them fixed faster."
+  utter_default:
+    - text: "I did not understand that. Can you tell me more about the accessibility issue you found?"
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: false
