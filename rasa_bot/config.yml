@@ -8,6 +8,8 @@ pipeline:
 policies:
   - name: MemoizationPolicy
   - name: KerasPolicy
+    max_history: 5
+    epochs: 100
   - name: MappingPolicy
   - name: FallbackPolicy
     nlu_threshold: 0.3
