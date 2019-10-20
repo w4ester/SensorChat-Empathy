@@ -21,7 +21,7 @@ python web/app.py
 
 ## Dependencies
 
-- Rasa 1.2
+- Rasa 1.4
 - Flask
 - VADER Sentiment
 - SQLite (no Firebase -- long story)
