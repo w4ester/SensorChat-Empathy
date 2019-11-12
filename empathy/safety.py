@@ -23,3 +23,17 @@ def is_safe(text):
     if not check_profanity(text):
         return False, 'profanity'
     return True, 'passed'
+
+
+RELEVANCE_WORDS = [
+    'sidewalk', 'ramp', 'path', 'barrier', 'access',
+    'walk', 'wheel', 'fix', 'repair', 'report',
+    'community', 'neighborhood', 'broken', 'block',
+    'safe', 'danger', 'hazard', 'trip', 'fall',
+    'understand', 'hear', 'sorry', 'frustrat', 'help',
+]
+
+def check_relevance(text, threshold=2):
+    text_lower = text.lower()
+    matches = sum(1 for word in RELEVANCE_WORDS if word in text_lower)
+    return matches >= threshold
