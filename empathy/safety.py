@@ -37,3 +37,16 @@ def check_relevance(text, threshold=2):
     text_lower = text.lower()
     matches = sum(1 for word in RELEVANCE_WORDS if word in text_lower)
     return matches >= threshold
+
+
+EMPATHY_MARKERS = [
+    'understand', 'hear you', 'sorry', 'must be',
+    'that sounds', 'valid', 'right to', 'makes sense',
+    'important', 'matter', 'care', 'help',
+    'frustrating', 'difficult',
+]
+
+def check_empathy(text, threshold=1):
+    text_lower = text.lower()
+    matches = sum(1 for m in EMPATHY_MARKERS if m in text_lower)
+    return matches >= threshold
