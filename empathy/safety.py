@@ -22,7 +22,24 @@ def check_profanity(text):
 def is_safe(text):
     if not check_profanity(text):
         return False, 'profanity'
+    if not check_relevance(text):
+        return False, 'off_topic'
+    if not check_empathy(text):
+        return False, 'no_empathy'
     return True, 'passed'
+
+def filter_responses(candidates):
+    safe = []
+    for text in candidates:
+        ok, reason = is_safe(text)
+        if ok:
+            text_lower = text.lower()
+            score = sum(1 for m in EMPATHY_MARKERS if m in text_lower)
+            safe.append((text, score))
+    if not safe:
+        return None
+    safe.sort(key=lambda x: x[1], reverse=True)
+    return safe[0][0]
 
 
 RELEVANCE_WORDS = [
