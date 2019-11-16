@@ -36,3 +36,18 @@ class DialoGPTWrapper:
             skip_special_tokens=True
         )
         return response, output_ids
+
+
+    def generate_candidates(self, user_input, chat_history_ids=None, n=5):
+        candidates = []
+        for i in range(n):
+            temp = self.temperature + (i * 0.05)
+            original = self.temperature
+            self.temperature = min(temp, 1.0)
+            response, history = self.generate(user_input, chat_history_ids)
+            candidates.append(response)
+            self.temperature = original
+        return candidates, history
+
+    def reset_history(self):
+        return None
