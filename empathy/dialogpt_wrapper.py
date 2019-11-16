@@ -11,7 +11,7 @@ class DialoGPTWrapper:
         print("Loading DialoGPT ({})...".format(model_name))
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.model = AutoModelForCausalLM.from_pretrained(model_name)
-        self.temperature = 0.3
+        self.temperature = 0.7
         print("DialoGPT loaded.")
 
     def generate(self, user_input, chat_history_ids=None):
