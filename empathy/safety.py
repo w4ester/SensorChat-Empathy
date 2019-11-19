@@ -26,6 +26,8 @@ def is_safe(text):
         return False, 'off_topic'
     if not check_empathy(text):
         return False, 'no_empathy'
+    if not check_dismissiveness(text):
+        return False, 'dismissive'
     return True, 'passed'
 
 def filter_responses(candidates):
@@ -67,3 +69,14 @@ def check_empathy(text, threshold=1):
     text_lower = text.lower()
     matches = sum(1 for m in EMPATHY_MARKERS if m in text_lower)
     return matches >= threshold
+
+
+def check_dismissiveness(text):
+    text_lower = text.lower()
+    patterns = [
+        'just ', 'only ', 'simply ',
+        'you should just', 'why not just',
+        'have you tried just', 'not a big deal',
+    ]
+    dismiss_count = sum(1 for p in patterns if p in text_lower)
+    return dismiss_count < 2
