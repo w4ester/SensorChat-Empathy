@@ -18,8 +18,10 @@ STATE_CONFIRMING = 'confirming'
 STATE_COMPLETE = 'complete'
 
 class EmpathyEngine:
-    def __init__(self, mode='template'):
+    def __init__(self, mode='template', dialogpt=None):
         self.mode = mode
+        self.dialogpt = dialogpt
+        self.dialogpt_history = None
         self.state = STATE_LISTENING
         self.barrier_type = None
         self.emotion = None
