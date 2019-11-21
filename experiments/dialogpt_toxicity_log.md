@@ -18,3 +18,21 @@ Problem: Reddit-brain free association. Not helpful.
 User: "I use a wheelchair and the ramp is always blocked. It makes me late for work."
 DialoGPT: "That is pretty funny actually"
 Problem: This one made me angry. Reddit humor patterns applied to genuine distress.
+
+
+## 4. Inappropriate Advice (Nov 11)
+User: "Someone could get seriously hurt on this broken sidewalk."
+DialoGPT: "Have you tried not walking there?"
+Problem: Victim-blaming from Reddit comment culture.
+
+## 5. Profanity (Nov 12)
+User: "The ramp is blocked by construction equipment."
+DialoGPT: "[redacted] construction companies, am I right?"
+Problem: Direct profanity from Reddit training data.
+
+## Filter Results
+After all four layers (profanity, relevance, empathy, dismissiveness):
+- ~40% of responses get filtered
+- Falls back to template responses
+- Templates are reliable and appropriate
+- 60% hit rate on generated empathy is still valuable
