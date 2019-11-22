@@ -47,6 +47,7 @@ import argparse
 def main():
     parser = argparse.ArgumentParser(description='SensorChat-Empathy Web Server')
     parser.add_argument('--port', type=int, default=5000)
+    parser.add_argument('--mode', default='template', choices=['template', 'dialogpt'], help='Response mode')
     parser.add_argument('--debug', action='store_true')
     args = parser.parse_args()
 
@@ -55,6 +56,7 @@ def main():
     print('  SensorChat-Empathy')
     print('=' * 50)
     print()
+    print('  Mode: {}'.format(args.mode))
     print('  Port: {}'.format(args.port))
     print('  Reports in DB: {}'.format(store.count_reports()))
     print()
