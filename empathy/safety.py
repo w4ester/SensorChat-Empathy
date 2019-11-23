@@ -10,6 +10,8 @@ BLOCKED_WORDS = [
     'deal with it', 'suck it up', 'get over it',
     'who cares', 'whatever', 'stop complaining',
     'funny', 'hilarious', 'joke',
+    'based', 'cringe', 'cope', 'ratio', 'yikes',
+    'bruh', 'bro just', 'my dude',
 ]
 
 def check_profanity(text):
