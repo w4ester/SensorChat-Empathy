@@ -2,17 +2,35 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Barrier Reports</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SensorChat-Empathy - Reports</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="header">
         <h1>Barrier Reports</h1>
-        <p>Logged accessibility issues</p>
+        <p>Logged accessibility issues from the community</p>
     </div>
+
     <div class="reports-container">
-        <p>Report dashboard coming soon.</p>
+        {% if reports %}
+        {% for report in reports %}
+        <div class="report-card">
+            <div class="type">{{ report.barrier_type }}</div>
+            <div class="location">{{ report.location }}</div>
+            <div class="description">{{ report.description }}</div>
+            <div class="meta">{{ report.created }} | Emotion: {{ report.emotion }}</div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="report-card">
+            <div class="description">No reports yet. <a href="/">Start a conversation</a> to log a barrier.</div>
+        </div>
+        {% endif %}
     </div>
-    <div class="footer"><a href="/">Back to chat</a></div>
+
+    <div class="footer">
+        <p><a href="/">Back to chat</a></p>
+    </div>
 </body>
 </html>
