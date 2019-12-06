@@ -11,31 +11,84 @@
         <h1>SensorChat-Empathy</h1>
         <p>Report accessibility barriers in your community</p>
     </div>
+
     <div class="chat-container">
         <div id="messages" class="messages"></div>
+
         <div class="input-area">
-            <input type="text" id="user-input" placeholder="Describe the barrier..." autocomplete="off">
+            <input type="text" id="user-input" placeholder="Describe the barrier you found..."
+                   autocomplete="off">
             <button id="send-btn" class="btn">Send</button>
         </div>
     </div>
+
     <div class="footer">
         <p>Your report helps build the case for repair.</p>
+        <p><a href="/reports">View logged reports</a></p>
     </div>
+
     <script>
-        var sid = 'session-' + Date.now();
-        var msgs = document.getElementById('messages');
-        var inp = document.getElementById('user-input');
-        function addMsg(t, c) { var d = document.createElement('div'); d.className = 'message ' + c; d.textContent = t; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }
-        function send() {
-            var t = inp.value.trim(); if (!t) return;
-            addMsg(t, 'user'); inp.value = '';
-            fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:t, session_id:sid})})
-            .then(function(r){return r.json();}).then(function(d){addMsg(d.response,'bot'); if(d.complete){addMsg('Report logged.','system'); sid='session-'+Date.now();}});
+        var sessionId = 'session-' + Date.now();
+        var messagesEl = document.getElementById('messages');
+        var inputEl = document.getElementById('user-input');
+        var sendBtn = document.getElementById('send-btn');
+
+        function addMessage(text, sender) {
+            var msg = document.createElement('div');
+            msg.className = 'message ' + sender;
+            msg.textContent = text;
+            messagesEl.appendChild(msg);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
         }
-        document.getElementById('send-btn').addEventListener('click', send);
-        inp.addEventListener('keypress', function(e){if(e.key==='Enter')send();});
-        fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:'', session_id:sid})})
-        .then(function(r){return r.json();}).then(function(d){addMsg(d.response,'bot');});
+
+        function sendMessage() {
+            var text = inputEl.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            inputEl.value = '';
+            sendBtn.disabled = true;
+
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    message: text,
+                    session_id: sessionId
+                })
+            })
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                addMessage(data.response, 'bot');
+                sendBtn.disabled = false;
+                inputEl.focus();
+
+                if (data.complete) {
+                    addMessage('Report logged. Thank you.', 'system');
+                    sessionId = 'session-' + Date.now();
+                }
+            })
+            .catch(function(err) {
+                addMessage('Connection error. Please try again.', 'system');
+                sendBtn.disabled = false;
+            });
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        inputEl.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Start conversation
+        fetch('/api/chat', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({message: '', session_id: sessionId})
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            addMessage(data.response, 'bot');
+        });
     </script>
 </body>
 </html>
