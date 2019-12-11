@@ -1,7 +1,42 @@
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
 venv/
-*.db
-.DS_Store
+env/
+
+# Rasa
 rasa_bot/models/
+*.tar.gz
+
+# Firebase (deprecated but just in case)
 firebase_credentials.json
+*_credentials.json
+*.key.json
+
+# SQLite
+*.db
+
+# Model weights (too large for git)
+*.bin
+*.pt
+*.pth
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
