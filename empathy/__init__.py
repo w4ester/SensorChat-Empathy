@@ -5,4 +5,4 @@ SensorChat identifies the barrier.
 This module validates the human experience of encountering it.
 """
 
-__version__ = '0.3.0'
+__version__ = '0.3.1'
